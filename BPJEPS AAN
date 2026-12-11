@@ -1,0 +1,1200 @@
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5c400">
+<title>MON ESPACE PRO — BPJEPS AAN</title>
+
+<style>
+:root{
+  --white:#ffffff;
+  --bg:#f4f5f2;
+  --black:#151813;
+  --dark:#222820;
+  --yellow:#f5c400;
+  --yellow2:#ffe36a;
+  --green:#237a45;
+  --green2:#dff3e5;
+  --grey:#70776f;
+  --line:#e4e8e1;
+  --red:#d94242;
+  --shadow:0 12px 35px rgba(20,30,20,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--black);
+  font-family:Inter,Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+header{
+  background:var(--white);
+  border-bottom:1px solid var(--line);
+  padding:15px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:45px;height:45px;border-radius:15px;
+  display:grid;place-items:center;
+  background:var(--yellow);font-size:23px;
+  box-shadow:0 5px 0 #d5aa00;
+}
+.brand strong{font-size:17px;letter-spacing:.5px}
+.brand small{display:block;color:var(--grey);margin-top:4px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:12px;padding:11px 15px;
+  font-weight:700;background:var(--yellow);color:#171717;
+  box-shadow:0 4px 0 #d0a900;
+  transition:.15s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #d0a900}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d0a900}
+.btn.dark{background:var(--black);color:white;box-shadow:0 4px 0 #000}
+.btn.green{background:var(--green);color:white;box-shadow:0 4px 0 #14552e}
+.btn.light{background:white;border:1px solid var(--line);box-shadow:none}
+.btn.red{background:var(--red);color:white;box-shadow:0 4px 0 #a52b2b}
+.btn.small{padding:8px 11px;font-size:12px}
+.layout{
+  max-width:1500px;margin:auto;padding:25px 3%;
+  display:grid;grid-template-columns:245px 1fr;gap:25px;
+}
+.sidebar{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:17px;height:max-content;
+  position:sticky;top:88px;
+}
+.sidebar h3{font-size:11px;color:var(--grey);letter-spacing:1.5px;margin:17px 9px 10px}
+.nav{
+  width:100%;display:flex;align-items:center;gap:12px;
+  border:0;background:transparent;padding:12px 13px;
+  border-radius:12px;text-align:left;color:#394038;
+  font-weight:650;margin:3px 0;
+}
+.nav:hover,.nav.active{background:#fff5c8;color:#171717}
+.nav.active{border-left:4px solid var(--yellow)}
+.nav span:first-child{font-size:18px;width:22px}
+.content{min-width:0}
+.page{display:none;animation:fade .2s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page-title{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-bottom:20px;flex-wrap:wrap;
+}
+.page-title h1{font-size:27px;margin:0}
+.page-title p{color:var(--grey);margin:7px 0 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px}
+.card{
+  background:white;border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;
+  box-shadow:var(--shadow);min-width:0;
+}
+.col-3{grid-column:span 3}
+.col-4{grid-column:span 4}
+.col-5{grid-column:span 5}
+.col-6{grid-column:span 6}
+.col-7{grid-column:span 7}
+.col-8{grid-column:span 8}
+.col-12{grid-column:span 12}
+.stat-label{font-size:12px;color:var(--grey);font-weight:700}
+.stat-value{font-size:29px;font-weight:850;margin:10px 0 4px}
+.stat-icon{
+  width:42px;height:42px;border-radius:14px;
+  background:#fff4bf;display:grid;place-items:center;font-size:20px;
+  margin-bottom:13px;
+}
+.green-bg{background:var(--green2)}
+.black-bg{background:#e8eae7}
+.progress{height:9px;border-radius:20px;background:#edf0eb;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--green);border-radius:20px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:15px;flex-wrap:wrap;
+}
+.section-head h2{font-size:17px;margin:0}
+.muted{color:var(--grey);font-size:13px}
+.field{margin:11px 0}
+.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px;color:#444b43}
+input,textarea,select{
+  width:100%;padding:12px 13px;border:1px solid #dfe4dc;
+  border-radius:11px;background:#fff;color:var(--black);
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #237a4518}
+textarea{min-height:100px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.list{display:grid;gap:9px}
+.item{
+  border:1px solid var(--line);border-radius:13px;padding:13px;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.item strong{display:block;font-size:14px}
+.item small{display:block;color:var(--grey);margin-top:5px}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap}
+.tag{
+  display:inline-block;padding:5px 9px;border-radius:30px;
+  font-size:11px;font-weight:800;background:#fff3b6;color:#604c00;
+}
+.tag.green{background:#e2f4e7;color:#1c6838}
+.tag.red{background:#ffe5e5;color:#a52b2b}
+.tag.grey{background:#edf0eb;color:#51594f}
+.empty{
+  text-align:center;color:var(--grey);padding:30px 12px;
+  border:1px dashed #d9ded6;border-radius:14px;
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--grey);font-size:11px;text-transform:uppercase}
+.table-wrap{overflow-x:auto}
+.hero{
+  background:var(--black);color:white;border-radius:23px;
+  padding:28px;position:relative;overflow:hidden;margin-bottom:18px;
+}
+.hero:after{
+  content:"";position:absolute;width:230px;height:230px;
+  right:-65px;top:-95px;border-radius:50%;
+  border:35px solid #f5c40030;
+}
+.hero h2{font-size:25px;margin:0 0 9px}
+.hero p{color:#d1d8ce;max-width:620px;line-height:1.6}
+.hero .btn{position:relative;z-index:2}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.quick button{
+  background:#ffffff12;color:white;border:1px solid #ffffff20;
+  padding:13px;border-radius:13px;text-align:left;font-weight:700;
+}
+.quick button:hover{background:#ffffff25}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{
+  min-height:68px;background:#fafbf9;border:1px solid var(--line);
+  border-radius:9px;padding:7px;font-size:12px;
+}
+.day.today{border:2px solid var(--yellow);background:#fff9dc}
+.day.has-event:after{content:"●";display:block;color:var(--green);font-size:12px;margin-top:5px}
+.day-head{text-align:center;color:var(--grey);font-size:11px;padding:7px}
+.timer{
+  font-size:42px;font-weight:850;text-align:center;
+  letter-spacing:2px;margin:20px 0;
+}
+.lock-screen{
+  position:fixed;inset:0;background:#f4f5f2;z-index:100;
+  display:grid;place-items:center;padding:20px;
+}
+.lock-box{
+  background:white;border:1px solid var(--line);border-radius:25px;
+  padding:30px;width:min(430px,100%);box-shadow:var(--shadow);
+}
+.lock-logo{
+  width:65px;height:65px;border-radius:20px;background:var(--yellow);
+  display:grid;place-items:center;font-size:30px;margin:0 auto 15px;
+}
+.lock-box h1{text-align:center;font-size:23px}
+.lock-box p{text-align:center;color:var(--grey);font-size:13px;line-height:1.5}
+.notice{
+  padding:12px;border-radius:12px;background:#fff6d2;
+  color:#665300;font-size:12px;line-height:1.5;margin:12px 0;
+}
+.toast{
+  position:fixed;bottom:20px;right:20px;background:var(--black);
+  color:white;padding:13px 18px;border-radius:12px;z-index:200;
+  opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:none}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:9px}
+  .sidebar h3{display:none}
+  .nav{white-space:nowrap;width:auto;margin:0}
+  .col-3,.col-4{grid-column:span 6}
+  .col-5,.col-7,.col-8{grid-column:span 12}
+}
+@media(max-width:560px){
+  header{align-items:flex-start;flex-direction:column}
+  .layout{padding:15px 12px}
+  .col-3,.col-4,.col-5,.col-6,.col-7,.col-8{grid-column:span 12}
+  .quick{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .page-title h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-box">
+    <div class="lock-logo">📚</div>
+    <h1 id="lockTitle">Mon espace personnel</h1>
+    <p id="lockText">Crée ton mot de passe pour protéger tes données.</p>
+    <div class="field">
+      <label>Mot de passe principal</label>
+      <input id="masterPassword" type="password" placeholder="8 caractères minimum" autocomplete="current-password">
+    </div>
+    <div class="field" id="confirmField">
+      <label>Confirmer le mot de passe</label>
+      <input id="confirmPassword" type="password" placeholder="Répète le mot de passe">
+    </div>
+    <button class="btn dark" style="width:100%" onclick="unlockApp()">Déverrouiller / Créer mon espace</button>
+    <div class="notice">
+      Tes données sont chiffrées dans ce navigateur avec AES-GCM et une clé dérivée de ton mot de passe. Ne perds pas ton mot de passe : il n'existe aucun moyen de le récupérer.
+    </div>
+    <p id="lockError" style="color:#c33"></p>
+  </div>
+</div>
+
+<div class="app" id="app" style="display:none">
+<header>
+  <div class="brand">
+    <div class="logo">🎓</div>
+    <div><strong>MON ESPACE PRO</strong><small>BPJEPS AAN • Organisation personnelle</small></div>
+  </div>
+  <div class="header-actions">
+    <button class="btn light small" onclick="exportBackup()">⬇ Sauvegarde</button>
+    <button class="btn light small" onclick="document.getElementById('backupFile').click()">⬆ Restaurer</button>
+    <input type="file" id="backupFile" accept=".json" hidden onchange="importBackup(event)">
+    <button class="btn dark small" onclick="lockApp()">🔒 Verrouiller</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <h3>ESPACE PRINCIPAL</h3>
+  <button class="nav active" data-page="dashboard"><span>🏠</span> Tableau de bord</button>
+  <button class="nav" data-page="courses"><span>📚</span> Mes cours</button>
+  <button class="nav" data-page="teachers"><span>👨‍🏫</span> Formateurs</button>
+  <button class="nav" data-page="quiz"><span>🧠</span> Révisions / QCM</button>
+  <button class="nav" data-page="tasks"><span>✅</span> Tâches</button>
+  <button class="nav" data-page="calendar"><span>📅</span> Rendez-vous</button>
+  <h3>VIE QUOTIDIENNE</h3>
+  <button class="nav" data-page="finance"><span>💶</span> Finances</button>
+  <button class="nav" data-page="meals"><span>🥗</span> Repas</button>
+  <button class="nav" data-page="sport"><span>🏋️</span> Sport</button>
+  <button class="nav" data-page="notes"><span>📝</span> Notes personnelles</button>
+  <h3>GESTION</h3>
+  <button class="nav" data-page="files"><span>📁</span> Documents</button>
+  <button class="nav" data-page="settings"><span>⚙️</span> Paramètres</button>
+</aside>
+
+<main class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+  <div class="hero">
+    <h2>AGGOUNE KHELIFA BPJEPS AAN 2026 AVEC CFFMNS  👋</h2>
+    <p>bonjour Khjelifa </p>
+    <button class="btn" onclick="showPage('courses')">Ouvrir mes cours →</button>
+    <div class="quick">
+      <button onclick="showPage('quiz')">🧠 Réviser</button>
+      <button onclick="showPage('tasks')">✅ Mes tâches</button>
+      <button onclick="showPage('finance')">💶 Budget</button>
+      <button onclick="showPage('sport')">🏊 Entraînement</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card col-3"><div class="stat-icon">📚</div><div class="stat-label">COURS ENREGISTRÉS</div><div class="stat-value" id="statCourses">0</div><div class="muted">Tes matières</div></div>
+    <div class="card col-3"><div class="stat-icon green-bg">✅</div><div class="stat-label">TÂCHES TERMINÉES</div><div class="stat-value" id="statTasks">0</div><div class="muted">Objectifs accomplis</div></div>
+    <div class="card col-3"><div class="stat-icon">📅</div><div class="stat-label">RENDEZ-VOUS</div><div class="stat-value" id="statEvents">0</div><div class="muted">Événements enregistrés</div></div>
+    <div class="card col-3"><div class="stat-icon green-bg">🏋️</div><div class="stat-label">SÉANCES SPORT</div><div class="stat-value" id="statSport">0</div><div class="muted">Séances enregistrées</div></div>
+    <div class="card col-7">
+      <div class="section-head"><h2>📈 Progression de mes révisions</h2><span class="tag green" id="progressLabel">0 %</span></div>
+      <div class="progress"><div id="studyProgress" style="width:0%"></div></div>
+      <p class="muted">Coche les matières étudiées dans la rubrique Mes cours pour suivre ton avancée.</p>
+    </div>
+    <div class="card col-5">
+      <div class="section-head"><h2>🎯 Mon objectif du jour</h2></div>
+      <div id="todayGoal" class="muted">Ajoute une tâche pour commencer ta journée.</div>
+      <button class="btn small" style="margin-top:13px" onclick="showPage('tasks')">Gérer mes tâches</button>
+    </div>
+    <div class="card col-12">
+      <div class="section-head"><h2>📌 Prochains rendez-vous</h2><button class="btn small" onclick="showPage('calendar')">Voir le calendrier</button></div>
+      <div id="dashboardEvents" class="list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="page" id="courses">
+  <div class="page-title"><div><h1>📚 Mes cours BPJEPS AAN</h1><p>Classe tes matières, ajoute tes leçons et suis tes révisions.</p></div><button class="btn" onclick="document.getElementById('courseTitle').focus()">+ Nouveau cours</button></div>
+  <div class="grid">
+    <div class="card col-4">
+      <h2>Ajouter une matière</h2>
+      <div class="field"><label>Nom du cours</label><input id="courseTitle" placeholder="Ex : Anatomie"></div>
+      <div class="field"><label>Formateur</label><input id="courseTeacher" placeholder="Nom du formateur"></div>
+      <div class="field"><label>Catégorie</label>
+        <select id="courseCategory">
+          <option>Anatomie et physiologie</option><option>Natation</option><option>Crawl / Dos / Brasse / Papillon</option>
+          <option>PSE1 et PSE2</option><option>Réglementation et sécurité</option><option>POSS</option>
+          <option>Handicap et inclusion</option><option>Pédagogie</option><option>Entraînement</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="field"><label>Contenu du cours</label><textarea id="courseContent" placeholder="Écris ici tes leçons, définitions et explications..."></textarea></div>
+      <button class="btn green" onclick="addCourse()">Enregistrer le cours</button>
+    </div>
+    <div class="card col-8">
+      <div class="section-head"><h2>Mes matières</h2><input id="courseSearch" placeholder="Rechercher..." style="max-width:220px" oninput="renderCourses()"></div>
+      <div id="courseList" class="list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section class="page" id="teachers">
+  <div class="page-title"><div><h1>👨‍🏫 Mes formateurs</h1><p>Retrouve les enseignants et leurs matières.</p></div></div>
+  <div class="grid">
+    <div class="card col-4">
+      <h2>Ajouter un formateur</h2>
+      <div class="field"><label>Nom</label><input id="teacherName" placeholder="Nom du formateur"></div>
+      <div class="field"><label>Matière</label><input id="teacherSubject" placeholder="Matière enseignée"></div>
+      <button class="btn green" onclick="addTeacher()">Ajouter</button>
+    </div>
+    <div class="card col-8"><h2>Liste des formateurs</h2><div id="teacherList" class="list"></div></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+  <div class="page-title"><div><h1>🧠 Révisions et QCM</h1><p>Teste tes connaissances et crée tes propres questions.</p></div></div>
+  <div class="grid">
+    <div class="card col-5">
+      <h2>Créer une question</h2>
+      <div class="field"><label>Question</label><textarea id="qQuestion" placeholder="Écris ta question..."></textarea></div>
+      <div class="field"><label>Réponse A</label><input id="qA"></div>
+      <div class="field"><label>Réponse B</label><input id="qB"></div>
+      <div class="field"><label>Réponse C</label><input id="qC"></div>
+      <div class="field"><label>Bonne réponse</label><select id="qCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></div>
+      <div class="field"><label>Thème</label><input id="qTheme" placeholder="Ex : PSE1, anatomie..."></div>
+      <button class="btn green" onclick="addQuestion()">Ajouter au QCM</button>
+    </div>
+    <div class="card col-7">
+      <div class="section-head"><h2>Mon entraînement</h2><button class="btn" onclick="startQuiz()">Lancer le QCM</button></div>
+      <div id="quizArea" class="empty">Ajoute des questions puis lance ton entraînement.</div>
+      <div id="quizScore" class="muted" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+  <div class="page-title"><div><h1>✅ Mes tâches et objectifs</h1><p>Organise tes journées et tes priorités.</p></div></div>
+  <div class="grid">
+    <div class="card col-4">
+      <h2>Nouvelle tâche</h2>
+      <div class="field"><label>Nom de la tâche</label><input id="taskTitle" placeholder="Ex : Réviser le PSE1"></div>
+      <div class="field"><label>Date limite</label><input type="date" id="taskDate"></div>
+      <div class="field"><label>Priorité</label><select id="taskPriority"><option>Normale</option><option>Importante</option><option>Urgente</option></select></div>
+      <button class="btn green" onclick="addTask()">Ajouter la tâche</button>
+    </div>
+    <div class="card col-8"><div class="section-head"><h2>Ma liste de tâches</h2><span class="tag" id="taskCount">0 tâche</span></div><div id="taskList" class="list"></div></div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="page" id="calendar">
+  <div class="page-title"><div><h1>📅 Rendez-vous et calendrier</h1><p>Planifie tes cours, examens, stages et rendez-vous.</p></div></div>
+  <div class="grid">
+    <div class="card col-4">
+      <h2>Ajouter un événement</h2>
+      <div class="field"><label>Titre</label><input id="eventTitle" placeholder="Ex : Examen 400 m NL"></div>
+      <div class="field"><label>Date</label><input type="date" id="eventDate"></div>
+      <div class="field"><label>Heure</label><input type="time" id="eventTime"></div>
+      <div class="field"><label>Lieu</label><input id="eventPlace" placeholder="Lieu du rendez-vous"></div>
+      <div class="field"><label>Notes</label><textarea id="eventNotes" placeholder="Informations complémentaires"></textarea></div>
+      <button class="btn green" onclick="addEvent()">Enregistrer</button>
+    </div>
+    <div class="card col-8"><h2>Mes événements</h2><div id="eventList" class="list"></div></div>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section class="page" id="finance">
+  <div class="page-title"><div><h1>💶 Gestion de mes finances</h1><p>Enregistre tes revenus, dépenses et ton budget.</p></div></div>
+  <div class="grid">
+    <div class="card col-4"><div class="stat-label">REVENUS</div><div class="stat-value" id="incomeTotal">0 €</div></div>
+    <div class="card col-4"><div class="stat-label">DÉPENSES</div><div class="stat-value" id="expenseTotal">0 €</div></div>
+    <div class="card col-4"><div class="stat-label">SOLDE</div><div class="stat-value" id="balanceTotal">0 €</div></div>
+    <div class="card col-4">
+      <h2>Nouvelle opération</h2>
+      <div class="field"><label>Type</label><select id="moneyType"><option value="income">Revenu</option><option value="expense">Dépense</option></select></div>
+      <div class="field"><label>Description</label><input id="moneyLabel" placeholder="Ex : Salaire, transport..."></div>
+      <div class="field"><label>Montant (€)</label><input type="number" id="moneyAmount" min="0" step=".01"></div>
+      <div class="field"><label>Date</label><input type="date" id="moneyDate"></div>
+      <div class="field"><label>Catégorie</label><select id="moneyCategory"><option>Logement</option><option>Alimentation</option><option>Transport</option><option>Formation</option><option>Santé</option><option>Loisirs</option><option>Salaire</option><option>Autre</option></select></div>
+      <button class="btn green" onclick="addMoney()">Enregistrer</button>
+    </div>
+    <div class="card col-8"><h2>Historique des opérations</h2><div id="moneyList" class="list"></div></div>
+  </div>
+</section>
+
+<!-- MEALS -->
+<section class="page" id="meals">
+  <div class="page-title"><div><h1>🥗 Programme alimentaire</h1><p>Prépare tes repas et organise tes courses.</p></div></div>
+  <div class="grid">
+    <div class="card col-4">
+      <h2>Ajouter un repas</h2>
+      <div class="field"><label>Jour</label><select id="mealDay"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option><option>Dimanche</option></select></div>
+      <div class="field"><label>Moment</label><select id="mealMoment"><option>Petit-déjeuner</option><option>Déjeuner</option><option>Collation</option><option>Dîner</option></select></div>
+      <div class="field"><label>Repas</label><textarea id="mealText" placeholder="Ex : Riz, légumes, poisson..."></textarea></div>
+      <button class="btn green" onclick="addMeal()">Ajouter le repas</button>
+    </div>
+    <div class="card col-8"><h2>Mon programme de repas</h2><div id="mealList" class="list"></div></div>
+    <div class="card col-12">
+      <h2>🛒 Liste de courses</h2>
+      <div class="form-row">
+        <input id="shoppingItem" placeholder="Ajouter un produit">
+        <button class="btn green" onclick="addShopping()">Ajouter à la liste</button>
+      </div>
+      <div id="shoppingList" class="list" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORT -->
+<section class="page" id="sport">
+  <div class="page-title"><div><h1>🏊 Sport et entraînement</h1><p>Enregistre tes séances et tes performances physiques.</p></div></div>
+  <div class="grid">
+    <div class="card col-4">
+      <h2>Nouvelle séance</h2>
+      <div class="field"><label>Activité</label><select id="sportType"><option>Natation</option><option>Musculation</option><option>Course à pied</option><option>Préparation physique</option><option>Mobilité / Étirements</option><option>Autre</option></select></div>
+      <div class="field"><label>Date</label><input type="date" id="sportDate"></div>
+      <div class="field"><label>Durée (minutes)</label><input type="number" id="sportDuration" min="1"></div>
+      <div class="field"><label>Distance (mètres)</label><input type="number" id="sportDistance" min="0"></div>
+      <div class="field"><label>Notes / performances</label><textarea id="sportNotes" placeholder="Ex : 400 m nage libre, temps réalisé..."></textarea></div>
+      <button class="btn green" onclick="addSport()">Enregistrer la séance</button>
+    </div>
+    <div class="card col-8"><h2>Mes entraînements</h2><div id="sportList" class="list"></div></div>
+    <div class="card col-12">
+      <h2>⏱ Chronomètre de révision / entraînement</h2>
+      <div class="timer" id="timerDisplay">00:00:00</div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn green" onclick="startTimer()">Démarrer</button>
+        <button class="btn" onclick="pauseTimer()">Pause</button>
+        <button class="btn light" onclick="resetTimer()">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section class="page" id="notes">
+  <div class="page-title"><div><h1>📝 Notes personnelles</h1><p>Garde tes idées, rappels et informations importantes.</p></div></div>
+  <div class="grid">
+    <div class="card col-4">
+      <h2>Nouvelle note</h2>
+      <div class="field"><label>Titre</label><input id="noteTitle" placeholder="Titre de la note"></div>
+      <div class="field"><label>Contenu</label><textarea id="noteContent" placeholder="Écris ici..."></textarea></div>
+      <button class="btn green" onclick="addNote()">Enregistrer la note</button>
+    </div>
+    <div class="card col-8"><h2>Mes notes</h2><div id="noteList" class="list"></div></div>
+  </div>
+</section>
+
+<!-- FILES -->
+<section class="page" id="files">
+  <div class="page-title"><div><h1>📁 Documents et fichiers</h1><p>Conserve des documents utiles dans ton espace chiffré.</p></div></div>
+  <div class="card">
+    <div class="notice">Les fichiers ajoutés sont stockés dans les données chiffrées de ton espace. Les gros fichiers peuvent dépasser la capacité de stockage du navigateur. Garde toujours une sauvegarde externe.</div>
+    <div class="field"><label>Choisir un fichier</label><input type="file" id="fileInput"></div>
+    <button class="btn green" onclick="addFile()">Enregistrer le fichier</button>
+    <hr>
+    <div id="fileList" class="list"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <div class="page-title"><div><h1>⚙️ Paramètres et sécurité</h1><p>Gère tes données et la protection de ton espace.</p></div></div>
+  <div class="grid">
+    <div class="card col-6">
+      <h2>🔐 Protection</h2>
+      <p class="muted">Ton espace utilise un chiffrement AES-GCM avec une clé dérivée de ton mot de passe.</p>
+      <button class="btn dark" onclick="lockApp()">Verrouiller maintenant</button>
+      <hr>
+      <h3>Changer le mot de passe</h3>
+      <div class="field"><label>Mot de passe actuel</label><input type="password" id="oldPassword"></div>
+      <div class="field"><label>Nouveau mot de passe</label><input type="password" id="newPassword"></div>
+      <button class="btn green" onclick="changePassword()">Changer le mot de passe</button>
+    </div>
+    <div class="card col-6">
+      <h2>💾 Sauvegarde et données</h2>
+      <p class="muted">Télécharge une copie chiffrée de tes données pour ne pas les perdre.</p>
+      <button class="btn" onclick="exportBackup()">Télécharger ma sauvegarde</button>
+      <hr>
+      <h3>Réinitialisation</h3>
+      <p class="muted">Cette opération supprime les données locales de cette application.</p>
+      <button class="btn red" onclick="resetAll()">Effacer toutes mes données</button>
+    </div>
+    <div class="card col-12">
+      <h2>ℹ️ À savoir</h2>
+      <p class="muted">Cette application fonctionne localement dans ton navigateur. Elle ne possède pas de serveur ni de synchronisation automatique entre plusieurs ordinateurs. Le chiffrement protège les données enregistrées dans le navigateur, mais ne protège pas contre un ordinateur déjà compromis ou un mot de passe faible.</p>
+      <p class="muted">Pour une protection renforcée, utilise un mot de passe long et unique, verrouille ta session Windows et conserve tes sauvegardes dans un emplacement sûr.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   ESPACE PERSONNEL CHIFFRÉ — STOCKAGE LOCAL
+   ========================================================= */
+
+const STORAGE_KEY = "mon_espace_pro_encrypted_v1";
+const PBKDF2_ITERATIONS = 310000;
+let appData = null;
+let cryptoKey = null;
+let timerSeconds = 0;
+let timerInterval = null;
+let quizIndex = 0;
+let quizCorrect = 0;
+let activeQuestions = [];
+
+const defaultData = () => ({
+  courses: [],
+  teachers: [
+    {id:uid(),name:"Gabriel",subject:"Plongeon"},
+    {id:uid(),name:"Patrick",subject:"Les handicaps"},
+    {id:uid(),name:"Brice",subject:"EPMSP et encadrement"},
+    {id:uid(),name:"Anna",subject:"PSE1 et PSE2"},
+    {id:uid(),name:"Sandie",subject:"Éducation"},
+    {id:uid(),name:"Pascal",subject:"Rédaction de projet"},
+    {id:uid(),name:"Emilie",subject:"ASNS, TPE et scolaires"},
+    {id:uid(),name:"Elena",subject:"Femme enceinte et bébé nageur"},
+    {id:uid(),name:"Stephan",subject:"Anatomie, entraînement, EPMSP et 400 m NL"},
+    {id:uid(),name:"Axel",subject:"POSS"},
+    {id:uid(),name:"Monique",subject:"Chimie"}
+  ],
+  questions: [],
+  tasks: [],
+  events: [],
+  money: [],
+  meals: [],
+  shopping: [],
+  sport: [],
+  notes: [],
+  files: []
+});
+
+function uid(){
+  return crypto.randomUUID ? crypto.randomUUID() :
+    Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+function today(){
+  return new Date().toISOString().slice(0,10);
+}
+function byId(id){
+  return document.getElementById(id);
+}
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function toast(message){
+  const el=byId("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"),2600);
+}
+function getValue(id){
+  return byId(id).value.trim();
+}
+function clearFields(ids){
+  ids.forEach(id=>byId(id).value="");
+}
+function formatDate(value){
+  if(!value)return "";
+  return new Date(value+"T12:00:00").toLocaleDateString("fr-FR");
+}
+function euros(value){
+  return Number(value||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+}
+
+/* ---------- Chiffrement AES-GCM / PBKDF2 ---------- */
+
+function bytesToBase64(bytes){
+  let binary="";
+  bytes.forEach(b=>binary+=String.fromCharCode(b));
+  return btoa(binary);
+}
+function base64ToBytes(value){
+  const binary=atob(value);
+  return Uint8Array.from(binary,c=>c.charCodeAt(0));
+}
+async function deriveKey(password,salt){
+  const encoder=new TextEncoder();
+  const material=await crypto.subtle.importKey(
+    "raw",encoder.encode(password),"PBKDF2",false,["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    {name:"PBKDF2",salt,iterations:PBKDF2_ITERATIONS,hash:"SHA-256"},
+    material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]
+  );
+}
+async function encryptData(data,key){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const encoded=new TextEncoder().encode(JSON.stringify(data));
+  const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,encoded);
+  return {iv:bytesToBase64(iv),ciphertext:bytesToBase64(new Uint8Array(encrypted))};
+}
+async function decryptData(payload,key){
+  const decrypted=await crypto.subtle.decrypt(
+    {name:"AES-GCM",iv:base64ToBytes(payload.iv)},
+    key,base64ToBytes(payload.ciphertext)
+  );
+  return JSON.parse(new TextDecoder().decode(decrypted));
+}
+async function saveData(){
+  if(!appData||!cryptoKey)return;
+  try{
+    const encrypted=await encryptData(appData,cryptoKey);
+    const current=JSON.stringify({
+      version:1,
+      salt:window.currentSalt,
+      iterations:PBKDF2_ITERATIONS,
+      ...encrypted
+    });
+    localStorage.setItem(STORAGE_KEY,current);
+  }catch(error){
+    console.error(error);
+    toast("Erreur de sauvegarde : stockage peut-être saturé.");
+  }
+}
+async function unlockApp(){
+  const password=getValue("masterPassword");
+  const saved=localStorage.getItem(STORAGE_KEY);
+  const error=byId("lockError");
+  error.textContent="";
+  if(password.length<8){
+    error.textContent="Le mot de passe doit contenir au moins 8 caractères.";
+    return;
+  }
+  try{
+    if(!saved){
+      if(password!==getValue("confirmPassword")){
+        error.textContent="Les deux mots de passe ne correspondent pas.";
+        return;
+      }
+      const salt=crypto.getRandomValues(new Uint8Array(16));
+      window.currentSalt=bytesToBase64(salt);
+      cryptoKey=await deriveKey(password,salt);
+      appData=defaultData();
+      await saveData();
+    }else{
+      const payload=JSON.parse(saved);
+      window.currentSalt=payload.salt;
+      cryptoKey=await deriveKey(password,base64ToBytes(payload.salt));
+      appData=await decryptData(payload,cryptoKey);
+    }
+    byId("lockScreen").style.display="none";
+    byId("app").style.display="block";
+    byId("confirmField").style.display="none";
+    byId("masterPassword").value="";
+    renderAll();
+  }catch(e){
+    console.error(e);
+    error.textContent="Mot de passe incorrect ou données illisibles.";
+  }
+}
+function lockApp(){
+  clearInterval(timerInterval);
+  timerInterval=null;
+  cryptoKey=null;
+  appData=null;
+  byId("app").style.display="none";
+  byId("lockScreen").style.display="grid";
+  byId("lockTitle").textContent="Espace verrouillé";
+  byId("lockText").textContent="Entre ton mot de passe pour retrouver tes données.";
+  byId("confirmField").style.display="none";
+  byId("masterPassword").value="";
+}
+async function changePassword(){
+  const old=getValue("oldPassword");
+  const next=getValue("newPassword");
+  if(next.length<8){toast("Le nouveau mot de passe doit avoir 8 caractères minimum.");return;}
+  try{
+    const payload=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const oldKey=await deriveKey(old,base64ToBytes(payload.salt));
+    await decryptData(payload,oldKey);
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    window.currentSalt=bytesToBase64(salt);
+    cryptoKey=await deriveKey(next,salt);
+    await saveData();
+    clearFields(["oldPassword","newPassword"]);
+    toast("Mot de passe modifié.");
+  }catch(e){
+    toast("Mot de passe actuel incorrect.");
+  }
+}
+async function exportBackup(){
+  if(!appData){toast("Déverrouille ton espace avant.");return;}
+  await saveData();
+  const blob=new Blob([localStorage.getItem(STORAGE_KEY)],{type:"application/json"});
+  downloadBlob(blob,"sauvegarde-espace-pro-chiffree.json");
+  toast("Sauvegarde chiffrée téléchargée.");
+}
+async function importBackup(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  try{
+    const text=await file.text();
+    const backup=JSON.parse(text);
+    if(!backup.salt||!backup.iv||!backup.ciphertext)throw new Error("Fichier invalide");
+    if(!confirm("Restaurer cette sauvegarde ? Les données actuelles seront remplacées."))return;
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(backup));
+    toast("Sauvegarde importée. Déverrouille avec son mot de passe.");
+    lockApp();
+  }catch(e){toast("Fichier de sauvegarde invalide.");}
+  event.target.value="";
+}
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resetAll(){
+  if(!confirm("Attention : supprimer définitivement toutes les données chiffrées de cet espace ?"))return;
+  if(!confirm("Dernière confirmation : cette action est irréversible."))return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+/* ---------- Navigation ---------- */
+
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+  byId(name).classList.add("active");
+  document.querySelector('.nav[data-page="'+name+'"]').classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav").forEach(button=>{
+  button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+/* ---------- Cours ---------- */
+
+function addCourse(){
+  const title=getValue("courseTitle");
+  if(!title){toast("Donne un nom au cours.");return;}
+  appData.courses.unshift({
+    id:uid(),title,teacher:getValue("courseTeacher"),
+    category:byId("courseCategory").value,
+    content:getValue("courseContent"),done:false,
+    created:new Date().toISOString()
+  });
+  clearFields(["courseTitle","courseTeacher","courseContent"]);
+  persistRender("Cours enregistré.");
+}
+function renderCourses(){
+  const search=(byId("courseSearch")?.value||"").toLowerCase();
+  const list=appData.courses.filter(c=>
+    (c.title+" "+c.teacher+" "+c.category).toLowerCase().includes(search)
+  );
+  byId("courseList").innerHTML=list.length?list.map(c=>`
+    <div class="item">
+      <div><strong>${escapeHTML(c.title)}</strong>
+      <small>${escapeHTML(c.category)} • ${escapeHTML(c.teacher||"Sans formateur")}</small>
+      <span class="tag ${c.done?"green":""}">${c.done?"Étudié":"À réviser"}</span></div>
+      <div class="item-actions">
+        <button class="btn small light" onclick="viewCourse('${c.id}')">Ouvrir</button>
+        <button class="btn small green" onclick="toggleCourse('${c.id}')">${c.done?"Annuler":"Terminé"}</button>
+        <button class="btn small red" onclick="removeItem('courses','${c.id}')">✕</button>
+      </div>
+    </div>`).join(""):'<div class="empty">Aucun cours enregistré.</div>';
+}
+function viewCourse(id){
+  const c=appData.courses.find(x=>x.id===id);
+  if(!c)return;
+  alert(c.title+"\n\nCatégorie : "+c.category+"\nFormateur : "+c.teacher+"\n\n"+c.content);
+}
+function toggleCourse(id){
+  const c=appData.courses.find(x=>x.id===id);
+  if(c)c.done=!c.done;
+  persistRender("Progression mise à jour.");
+}
+
+/* ---------- Formateurs ---------- */
+
+function addTeacher(){
+  const name=getValue("teacherName"),subject=getValue("teacherSubject");
+  if(!name||!subject){toast("Complète les deux champs.");return;}
+  appData.teachers.push({id:uid(),name,subject});
+  clearFields(["teacherName","teacherSubject"]);
+  persistRender("Formateur ajouté.");
+}
+function renderTeachers(){
+  byId("teacherList").innerHTML=appData.teachers.length?appData.teachers.map(t=>`
+    <div class="item"><div><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.subject)}</small></div>
+    <button class="btn small red" onclick="removeItem('teachers','${t.id}')">Supprimer</button></div>
+  `).join(""):'<div class="empty">Aucun formateur.</div>';
+}
+
+/* ---------- QCM ---------- */
+
+function addQuestion(){
+  const question=getValue("qQuestion");
+  const answers=[getValue("qA"),getValue("qB"),getValue("qC")];
+  if(!question||answers.some(a=>!a)){toast("Complète la question et les trois réponses.");return;}
+  appData.questions.push({
+    id:uid(),question,answers,
+    correct:Number(byId("qCorrect").value),
+    theme:getValue("qTheme")||"Général"
+  });
+  clearFields(["qQuestion","qA","qB","qC","qTheme"]);
+  persistRender("Question ajoutée.");
+}
+function startQuiz(){
+  if(!appData.questions.length){
+    byId("quizArea").innerHTML='<div class="empty">Ajoute d’abord des questions.</div>';return;
+  }
+  activeQuestions=[...appData.questions].sort(()=>Math.random()-.5);
+  quizIndex=0;quizCorrect=0;
+  showQuestion();
+}
+function showQuestion(){
+  if(quizIndex>=activeQuestions.length){
+    byId("quizArea").innerHTML=`
+      <div class="empty"><h2>QCM terminé !</h2>
+      <div class="stat-value">${quizCorrect} / ${activeQuestions.length}</div>
+      <p>Score : ${Math.round(quizCorrect/activeQuestions.length*100)} %</p>
+      <button class="btn green" onclick="startQuiz()">Recommencer</button></div>`;
+    byId("quizScore").textContent="Résultat enregistré dans cette session.";
+    return;
+  }
+  const q=activeQuestions[quizIndex];
+  byId("quizArea").innerHTML=`
+    <span class="tag">${escapeHTML(q.theme)}</span>
+    <p class="muted">Question ${quizIndex+1} / ${activeQuestions.length}</p>
+    <h3>${escapeHTML(q.question)}</h3>
+    ${q.answers.map((a,i)=>`<button class="btn light" style="display:block;width:100%;text-align:left;margin:8px 0" onclick="answerQuestion(${i})">${"ABC"[i]}. ${escapeHTML(a)}</button>`).join("")}
+  `;
+}
+function answerQuestion(index){
+  const q=activeQuestions[quizIndex];
+  const buttons=byId("quizArea").querySelectorAll("button");
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.correct){b.style.border="2px solid #237a45";b.style.background="#e2f4e7";}
+    if(i===index&&index!==q.correct){b.style.border="2px solid #d94242";b.style.background="#ffe5e5";}
+  });
+  if(index===q.correct)quizCorrect++;
+  byId("quizScore").textContent=index===q.correct?"Bonne réponse !":"Réponse incorrecte.";
+  const next=document.createElement("button");
+  next.className="btn green";next.style.marginTop="12px";
+  next.textContent="Question suivante";
+  next.onclick=()=>{quizIndex++;showQuestion();};
+  byId("quizArea").appendChild(next);
+}
+
+/* ---------- Tâches ---------- */
+
+function addTask(){
+  const title=getValue("taskTitle");
+  if(!title){toast("Écris une tâche.");return;}
+  appData.tasks.unshift({
+    id:uid(),title,date:byId("taskDate").value,
+    priority:byId("taskPriority").value,done:false
+  });
+  clearFields(["taskTitle","taskDate"]);
+  persistRender("Tâche ajoutée.");
+}
+function renderTasks(){
+  const done=appData.tasks.filter(t=>t.done).length;
+  byId("taskCount").textContent=appData.tasks.length+" tâche(s)";
+  byId("taskList").innerHTML=appData.tasks.length?appData.tasks.map(t=>`
+    <div class="item">
+      <div><strong style="${t.done?"text-decoration:line-through;color:#899":" "}">${escapeHTML(t.title)}</strong>
+      <small>${t.date?"Échéance : "+formatDate(t.date):"Sans échéance"} • ${escapeHTML(t.priority)}</small>
+      <span class="tag ${t.priority==="Urgente"?"red":t.priority==="Importante"?"":"grey"}">${escapeHTML(t.priority)}</span>
+      </div>
+      <div class="item-actions">
+        <button class="btn small green" onclick="toggleTask('${t.id}')">${t.done?"À faire":"Terminé"}</button>
+        <button class="btn small red" onclick="removeItem('tasks','${t.id}')">✕</button>
+      </div>
+    </div>`).join(""):'<div class="empty">Aucune tâche pour le moment.</div>';
+  const pending=appData.tasks.find(t=>!t.done);
+  byId("todayGoal").textContent=pending?pending.title:"Toutes les tâches sont terminées. Bravo !";
+}
+function toggleTask(id){
+  const t=appData.tasks.find(x=>x.id===id);
+  if(t)t.done=!t.done;
+  persistRender("Tâche mise à jour.");
+}
+
+/* ---------- Calendrier ---------- */
+
+function addEvent(){
+  const title=getValue("eventTitle"),date=byId("eventDate").value;
+  if(!title||!date){toast("Ajoute un titre et une date.");return;}
+  appData.events.push({
+    id:uid(),title,date,time:byId("eventTime").value,
+    place:getValue("eventPlace"),notes:getValue("eventNotes")
+  });
+  clearFields(["eventTitle","eventDate","eventTime","eventPlace","eventNotes"]);
+  persistRender("Rendez-vous enregistré.");
+}
+function renderEvents(){
+  const events=[...appData.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  byId("eventList").innerHTML=events.length?events.map(e=>`
+    <div class="item"><div><strong>${escapeHTML(e.title)}</strong>
+    <small>${formatDate(e.date)} ${e.time?"à "+escapeHTML(e.time):""} • ${escapeHTML(e.place||"Lieu non précisé")}</small>
+    ${e.notes?`<small>${escapeHTML(e.notes)}</small>`:""}</div>
+    <button class="btn small red" onclick="removeItem('events','${e.id}')">✕</button></div>
+  `).join(""):'<div class="empty">Aucun rendez-vous.</div>';
+  const upcoming=events.filter(e=>e.date>=today()).slice(0,4);
+  byId("dashboardEvents").innerHTML=upcoming.length?upcoming.map(e=>`
+    <div class="item"><div><strong>${escapeHTML(e.title)}</strong><small>${formatDate(e.date)} ${e.time?"• "+escapeHTML(e.time):""}</small></div><span class="tag green">À venir</span></div>
+  `).join(""):'<div class="empty">Aucun rendez-vous à venir.</div>';
+}
+
+/* ---------- Finances ---------- */
+
+function addMoney(){
+  const label=getValue("moneyLabel"),amount=Number(byId("moneyAmount").value);
+  if(!label||!Number.isFinite(amount)||amount<=0){toast("Vérifie la description et le montant.");return;}
+  appData.money.unshift({
+    id:uid(),type:byId("moneyType").value,label,amount,
+    date:byId("moneyDate").value||today(),
+    category:byId("moneyCategory").value
+  });
+  clearFields(["moneyLabel","moneyAmount","moneyDate"]);
+  persistRender("Opération enregistrée.");
+}
+function renderMoney(){
+  const income=appData.money.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
+  const expense=appData.money.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+  byId("incomeTotal").textContent=euros(income);
+  byId("expenseTotal").textContent=euros(expense);
+  byId("balanceTotal").textContent=euros(income-expense);
+  byId("moneyList").innerHTML=appData.money.length?appData.money.map(m=>`
+    <div class="item"><div><strong>${escapeHTML(m.label)}</strong>
+    <small>${formatDate(m.date)} • ${escapeHTML(m.category)}</small></div>
+    <div style="text-align:right"><strong style="color:${m.type==="income"?"#237a45":"#d94242"}">${m.type==="income"?"+":"−"}${euros(m.amount)}</strong>
+    <button class="btn small red" onclick="removeItem('money','${m.id}')">✕</button></div></div>
+  `).join(""):'<div class="empty">Aucune opération enregistrée.</div>';
+}
+
+/* ---------- Repas et courses ---------- */
+
+function addMeal(){
+  const text=getValue("mealText");
+  if(!text){toast("Écris ton repas.");return;}
+  appData.meals.push({id:uid(),day:byId("mealDay").value,moment:byId("mealMoment").value,text});
+  clearFields(["mealText"]);
+  persistRender("Repas ajouté.");
+}
+function renderMeals(){
+  byId("mealList").innerHTML=appData.meals.length?appData.meals.map(m=>`
+    <div class="item"><div><strong>${escapeHTML(m.day)} • ${escapeHTML(m.moment)}</strong><small>${escapeHTML(m.text)}</small></div>
+    <button class="btn small red" onclick="removeItem('meals','${m.id}')">✕</button></div>
+  `).join(""):'<div class="empty">Aucun repas planifié.</div>';
+  byId("shoppingList").innerHTML=appData.shopping.length?appData.shopping.map(s=>`
+    <div class="item"><label style="display:flex;gap:10px;align-items:center">
+    <input type="checkbox" style="width:auto" ${s.done?"checked":""} onchange="toggleShopping('${s.id}')">
+    <span style="${s.done?"text-decoration:line-through;color:#999":""}">${escapeHTML(s.name)}</span></label>
+    <button class="btn small red" onclick="removeItem('shopping','${s.id}')">✕</button></div>
+  `).join(""):'<div class="empty">Ta liste de courses est vide.</div>';
+}
+function addShopping(){
+  const name=getValue("shoppingItem");
+  if(!name)return;
+  appData.shopping.push({id:uid(),name,done:false});
+  clearFields(["shoppingItem"]);
+  persistRender("Produit ajouté.");
+}
+function toggleShopping(id){
+  const s=appData.shopping.find(x=>x.id===id);
+  if(s)s.done=!s.done;
+  persistRender();
+}
+
+/* ---------- Sport ---------- */
+
+function addSport(){
+  const type=byId("sportType").value;
+  const duration=Number(byId("sportDuration").value);
+  if(!duration||duration<=0){toast("Indique la durée de la séance.");return;}
+  appData.sport.unshift({
+    id:uid(),type,date:byId("sportDate").value||today(),
+    duration,distance:Number(byId("sportDistance").value)||0,
+    notes:getValue("sportNotes")
+  });
+  clearFields(["sportDate","sportDuration","sportDistance","sportNotes"]);
+  persistRender("Séance enregistrée.");
+}
+function renderSport(){
+  byId("sportList").innerHTML=appData.sport.length?appData.sport.map(s=>`
+    <div class="item"><div><strong>${escapeHTML(s.type)} • ${formatDate(s.date)}</strong>
+    <small>${s.duration} min ${s.distance?"• "+s.distance+" m":""}</small>
+    ${s.notes?`<small>${escapeHTML(s.notes)}</small>`:""}</div>
+    <button class="btn small red" onclick="removeItem('sport','${s.id}')">✕</button></div>
+  `).join(""):'<div class="empty">Aucune séance enregistrée.</div>';
+}
+function startTimer(){
+  if(timerInterval)return;
+  timerInterval=setInterval(()=>{
+    timerSeconds++;
+    renderTimer();
+  },1000);
+}
+function pauseTimer(){
+  clearInterval(timerInterval);timerInterval=null;
+}
+function resetTimer(){
+  pauseTimer();timerSeconds=0;renderTimer();
+}
+function renderTimer(){
+  const h=String(Math.floor(timerSeconds/3600)).padStart(2,"0");
+  const m=String(Math.floor(timerSeconds%3600/60)).padStart(2,"0");
+  const s=String(timerSeconds%60).padStart(2,"0");
+  byId("timerDisplay").textContent=`${h}:${m}:${s}`;
+}
+
+/* ---------- Notes ---------- */
+
+function addNote(){
+  const title=getValue("noteTitle"),content=getValue("noteContent");
+  if(!title||!content){toast("Complète le titre et le contenu.");return;}
+  appData.notes.unshift({id:uid(),title,content,date:new Date().toISOString()});
+  clearFields(["noteTitle","noteContent"]);
+  persistRender("Note enregistrée.");
+}
+function renderNotes(){
+  byId("noteList").innerHTML=appData.notes.length?appData.notes.map(n=>`
+    <div class="item"><div><strong>${escapeHTML(n.title)}</strong>
+    <small>${new Date(n.date).toLocaleString("fr-FR")}</small>
+    <small>${escapeHTML(n.content).slice(0,220)}${n.content.length>220?"…":""}</small></div>
+    <div class="item-actions"><button class="btn small light" onclick="viewNote('${n.id}')">Lire</button>
+    <button class="btn small red" onclick="removeItem('notes','${n.id}')">✕</button></div></div>
+  `).join(""):'<div class="empty">Aucune note.</div>';
+}
+function viewNote(id){
+  const n=appData.notes.find(x=>x.id===id);
+  if(n)alert(n.title+"\n\n"+n.content);
+}
+
+/* ---------- Fichiers ---------- */
+
+async function addFile(){
+  const file=byId("fileInput").files[0];
+  if(!file){toast("Choisis un fichier.");return;}
+  if(file.size>2*1024*1024){
+    toast("Fichier trop volumineux : limite de 2 Mo par fichier.");return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    appData.files.push({
+      id:uid(),name:file.name,type:file.type,size:file.size,
+      data:reader.result,date:new Date().toISOString()
+    });
+    byId("fileInput").value="";
+    persistRender("Fichier enregistré.");
+  };
+  reader.onerror=()=>toast("Impossible de lire ce fichier.");
+  reader.readAsDataURL(file);
+}
+function renderFiles(){
+  byId("fileList").innerHTML=appData.files.length?appData.files.map(f=>`
+    <div class="item"><div><strong>📄 ${escapeHTML(f.name)}</strong>
+    <small>${(f.size/1024).toFixed(1)} Ko • ${new Date(f.date).toLocaleDateString("fr-FR")}</small></div>
+    <div class="item-actions">
+    <button class="btn small green" onclick="downloadStoredFile('${f.id}')">Télécharger</button>
+    <button class="btn small red" onclick="removeItem('files','${f.id}')">✕</button>
+    </div></div>
+  `).join(""):'<div class="empty">Aucun document enregistré.</div>';
+}
+function downloadStoredFile(id){
+  const f=appData.files.find(x=>x.id===id);
+  if(!f)return;
+  const a=document.createElement("a");
+  a.href=f.data;a.download=f.name;a.click();
+}
+
+/* ---------- Suppression générique ---------- */
+
+function removeItem(collection,id){
+  if(!confirm("Supprimer cet élément ?"))return;
+  appData[collection]=appData[collection].filter(x=>x.id!==id);
+  persistRender("Élément supprimé.");
+}
+
+/* ---------- Tableau de bord ---------- */
+
+function renderDashboard(){
+  byId("statCourses").textContent=appData.courses.length;
+  byId("statTasks").textContent=appData.tasks.filter(t=>t.done).length;
+  byId("statEvents").textContent=appData.events.length;
+  byId("statSport").textContent=appData.sport.length;
+  const percent=appData.courses.length?
+    Math.round(appData.courses.filter(c=>c.done).length/appData.courses.length*100):0;
+  byId("studyProgress").style.width=percent+"%";
+  byId("progressLabel").textContent=percent+" %";
+}
+
+/* ---------- Rendu général ---------- */
+
+function renderAll(){
+  renderDashboard();
+  renderCourses();
+  renderTeachers();
+  renderTasks();
+  renderEvents();
+  renderMoney();
+  renderMeals();
+  renderSport();
+  renderNotes();
+  renderFiles();
+}
+let saveQueue=Promise.resolve();
+function persistRender(message){
+  renderAll();
+  saveQueue=saveQueue.then(()=>saveData());
+  if(message)toast(message);
+}
+
+/* ---------- Initialisation ---------- */
+
+(function init(){
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+    byId("lockTitle").textContent="Mon espace personnel";
+    byId("lockText").textContent="Entre ton mot de passe pour ouvrir ton espace sécurisé.";
+    byId("confirmField").style.display="none";
+  }else{
+    byId("lockTitle").textContent="Créer mon espace personnel";
+    byId("lockText").textContent="Choisis un mot de passe principal pour protéger tes données.";
+    byId("confirmField").style.display="block";
+  }
+  ["masterPassword","confirmPassword"].forEach(id=>{
+    byId(id).addEventListener("keydown",e=>{
+      if(e.key==="Enter")unlockApp();
+    });
+  });
+  byId("taskDate").value=today();
+  byId("eventDate").value=today();
+  byId("moneyDate").value=today();
+  byId("sportDate").value=today();
+})();
+</script>
+</body>
+</html>
